@@ -1,0 +1,6 @@
+Django
+opencv-python
+face_recognition
+face-recognition-models
+reportlab
+setuptools==75.6.0

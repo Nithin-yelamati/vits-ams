@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+    --brand-blue: #0f3b66;
+    --brand-navy: #0a2342;
+    --brand-cyan: #36b1bf;
+    --panel-bg: #ffffff;
+    --soft-bg: #f4f7fb;
+    --glass-border: rgba(255, 255, 255, 0.28);
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--soft-bg);
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.erp-navbar {
+    background: linear-gradient(100deg, var(--brand-navy), var(--brand-blue));
+}
+
+.sidebar {
+    min-height: calc(100vh - 56px);
+    background: linear-gradient(180deg, #0e335a, #0b2743);
+}
+
+.sidebar .nav-link {
+    color: #d8e5f1;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.sidebar .nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(4px);
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 8px 18px rgba(20, 20, 40, 0.05);
+}
+
+.login-page {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.login-bg,
+.login-overlay {
+    position: fixed;
+    inset: 0;
+}
+
+.login-bg {
+    background-image: url('/static/images/vignan-login-bg.jpg');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: contain;
+    background-color: #071428;
+}
+
+.login-overlay {
+    background: linear-gradient(to right, rgba(0, 0, 50, 0.7), rgba(0, 0, 0, 0.6));
+}
+
+.login-container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: clamp(1rem, 2vw, 2.5rem);
+}
+
+.login-box {
+    width: min(100%, 430px);
+    margin-right: clamp(0rem, 2.8vw, 3rem);
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 24px 52px rgba(8, 17, 32, 0.25);
+    padding: 1.8rem;
+    color: #fff;
+    animation: riseIn 0.8s ease;
+}
+
+.login-box .form-label,
+.login-box h2,
+.login-box p,
+.login-box .text-muted {
+    color: #f2f5f8 !important;
+}
+
+.login-box .form-control {
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.auth-simple-bg {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 8% 15%, rgba(54, 177, 191, 0.25), transparent 25%),
+      radial-gradient(circle at 90% 80%, rgba(15, 59, 102, 0.22), transparent 30%),
+      #f3f7fb;
+}
+
+.card {
+    border-radius: 16px;
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        min-height: auto;
+    }
+
+    .login-container {
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .login-bg {
+        background-size: cover;
+        background-position: center;
+    }
+
+    .login-box {
+        margin: 0 auto;
+        width: min(100%, 520px);
+    }
+}

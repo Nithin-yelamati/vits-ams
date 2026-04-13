@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Leave Management</h3>
+    <span class="badge text-bg-warning">Pending: {{ pending_count }}</span>
+</div>
+
+<div class="card border-0 shadow-sm p-3 mb-4">
+    <h5 class="mb-3">Apply Leave</h5>
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="apply_leave">
+        <div class="col-md-3">{{ request_form.leave_type.label_tag }}{{ request_form.leave_type }}</div>
+        <div class="col-md-3">{{ request_form.start_date.label_tag }}{{ request_form.start_date }}</div>
+        <div class="col-md-3">{{ request_form.end_date.label_tag }}{{ request_form.end_date }}</div>
+        <div class="col-md-12">{{ request_form.reason.label_tag }}{{ request_form.reason }}</div>
+        <div class="col-md-12">
+            <button type="submit" class="btn btn-primary">Submit Leave Request</button>
+        </div>
+    </form>
+</div>
+
+<div class="card border-0 shadow-sm p-3">
+    <h5 class="mb-3">Leave Requests</h5>
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Applicant</th>
+                    <th>Type</th>
+                    <th>Period</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Reviewer</th>
+                    {% if can_review %}<th>Action</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in leave_rows %}
+                <tr>
+                    <td>{{ row.applicant.username }}</td>
+                    <td>{{ row.get_leave_type_display }}</td>
+                    <td>{{ row.start_date }} to {{ row.end_date }}</td>
+                    <td>{{ row.reason }}</td>
+                    <td>
+                        {% if row.status == 'APPROVED' %}
+                        <span class="badge text-bg-success">Approved</span>
+                        {% elif row.status == 'REJECTED' %}
+                        <span class="badge text-bg-danger">Rejected</span>
+                        {% else %}
+                        <span class="badge text-bg-secondary">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ row.reviewer.username|default:'-' }}</td>
+                    {% if can_review %}
+                    <td>
+                        {% if row.status == 'PENDING' %}
+                        <form method="post" class="d-flex gap-1">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="review_leave">
+                            <input type="hidden" name="leave_id" value="{{ row.id }}">
+                            <select name="status" class="form-select form-select-sm">
+                                <option value="APPROVED">Approve</option>
+                                <option value="REJECTED">Reject</option>
+                            </select>
+                            <input type="text" name="reviewer_remarks" class="form-control form-control-sm" placeholder="Remarks">
+                            <button type="submit" class="btn btn-sm btn-success">Save</button>
+                        </form>
+                        {% else %}
+                        <span class="text-muted small">Reviewed</span>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center text-muted">No leave requests found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

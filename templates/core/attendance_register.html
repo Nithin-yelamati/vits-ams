@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Attendance by Period</h3>
+</div>
+
+<div class="card border-0 shadow-sm p-3 mb-4">
+    <form method="post" class="row g-3 align-items-end">
+        {% csrf_token %}
+        <div class="col-md-3">
+            <label class="form-label">Date</label>
+            {{ form.date }}
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Period</label>
+            {{ form.period }}
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Subject</label>
+            {{ form.subject }}
+        </div>
+        <div class="col-md-2 d-grid gap-2">
+            <button class="btn btn-primary w-100" type="submit" name="action" value="manual_submit">Manual Submit</button>
+            <button class="btn btn-outline-primary w-100" type="submit" name="action" value="face_submit">Face Submit</button>
+        </div>
+
+        <div class="col-12">
+            <small class="text-muted">Use Manual Submit for radio-button entry, or Face Submit to run a short webcam scan and mark all recognized students present for this period.</small>
+        </div>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th class="text-center">Attendance Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.roll_number }}</td>
+                        <td>{{ student.first_name }} {{ student.last_name }}</td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="status_{{ student.id }}" value="Present" checked>
+                                    <label class="form-check-label">Present</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="status_{{ student.id }}" value="Absent">
+                                    <label class="form-check-label">Absent</label>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="text-center text-muted">No students available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+</div>
+
+<div class="card border-0 shadow-sm p-3">
+    <h5 class="mb-3">Recent Attendance Entries</h5>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Period</th>
+                    <th>Roll Number</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in latest_rows %}
+                <tr>
+                    <td>{{ row.date }}</td>
+                    <td>{{ row.period }}</td>
+                    <td>{{ row.student.roll_number }}</td>
+                    <td>{{ row.subject }}</td>
+                    <td>
+                        {% if row.status == 'Present' %}
+                            <span class="badge bg-success">Present</span>
+                        {% else %}
+                            <span class="badge bg-danger">Absent</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted">No attendance data yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
